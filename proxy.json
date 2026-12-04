@@ -1,1 +1,89 @@
-{"remarks":"Key expired","outbounds":[{"protocol":"hysteria","settings":{"address":"0.0.0.0","port":1,"version":2},"streamSettings":{"hysteriaSettings":{"auth":"error","version":2},"network":"hysteria","security":"tls","tlsSettings":{"alpn":["h3"],"serverName":"0.0.0.0"}},"tag":"proxy"},{"protocol":"freedom","tag":"direct"}],"routing":{"rules":[{"network":"tcp,udp","outboundTag":"direct"}]}}
+{
+  "remarks": "Aimhack-699F",
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "tag": "socks",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "sniffing": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "http",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "sniffing": {
+        "enabled": false
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "protocol": "socks",
+      "settings": {
+        "servers": [
+          {
+            "address": "2.25.5.142",
+            "port": 8443,
+            "users": [
+              {
+                "user": "AMHK-F8D1-FADD-699F",
+                "pass": "9G7wbs-ukWUuohQlKcd_7IRZ"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "serv.aimhack.shop"
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {}
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole",
+      "settings": {}
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "network": "tcp",
+        "port": "0-7005,7007-39599,39901-65535",
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "network": "udp",
+        "port": "0-10009,10021-65535",
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "network": "tcp,udp",
+        "outboundTag": "proxy"
+      }
+    ]
+  }
+}
